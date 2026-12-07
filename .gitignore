@@ -1,0 +1,11 @@
+# 데이터·가중치는 GitHub에 올리지 않음 (개인정보, 용량)
+data/**
+!data/**/
+!data/**/.gitkeep
+weights/*
+!weights/.gitkeep
+
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
