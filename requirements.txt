@@ -1,2 +1,6 @@
 torch
 torchvision
+numpy
+pillow
+matplotlib
+mediapipe==0.10.14  # 데이터 준비(prepare_data.py)와 앱의 얼굴 검출
