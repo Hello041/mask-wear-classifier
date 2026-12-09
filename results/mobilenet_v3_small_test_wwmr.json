@@ -1,0 +1,558 @@
+{
+  "weights": "/content/drive/MyDrive/mask-wear-classifier/weights/mobilenet_v3_small.pt",
+  "model_name": "mobilenet_v3_small",
+  "split": "test_wwmr",
+  "n": 1222,
+  "threshold": 0.5,
+  "accuracy": 0.7995090016366612,
+  "f1": 0.8716605552645365,
+  "precision": 0.9916567342073898,
+  "recall_incorrect": 0.7775700934579439,
+  "recall_correct": 0.9539473684210527,
+  "confusion_matrix": [
+    [
+      145,
+      7
+    ],
+    [
+      238,
+      832
+    ]
+  ],
+  "by_subtype": {
+    "wwmr:correct:MRCW": {
+      "accuracy": 0.9539,
+      "n": 152
+    },
+    "wwmr:incorrect:MRFH": {
+      "accuracy": 0.9145,
+      "n": 152
+    },
+    "wwmr:incorrect:MRHN": {
+      "accuracy": 0.9212,
+      "n": 241
+    },
+    "wwmr:incorrect:MRNC": {
+      "accuracy": 0.9671,
+      "n": 152
+    },
+    "wwmr:incorrect:MRNN": {
+      "accuracy": 0.9013,
+      "n": 152
+    },
+    "wwmr:incorrect:MRNW": {
+      "accuracy": 0.9469,
+      "n": 113
+    },
+    "wwmr:incorrect:MRTN": {
+      "accuracy": 0.5,
+      "n": 152
+    },
+    "wwmr:incorrect:MSFC": {
+      "accuracy": 0.037,
+      "n": 108
+    }
+  },
+  "wrong": [
+    {
+      "file": "wwmr_0032_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0007_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0031_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0032_MSFC_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0030_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0024_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0026_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0029_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0035_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0038_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0026_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0004_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MSFC_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0035_MSFC_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0009_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0030_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0014_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0025_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0030_MRTN_DRNV_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0017_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MRTN_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0004_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0040_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0015_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0017_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0012_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0033_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0036_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0018_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0041_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0015_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0014_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0003_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0023_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0013_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MRTN_DRWV_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0002_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0010_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0039_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0015_MRTN_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0039_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0009_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0004_MRTN_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0012_MSFC_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0010_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0034_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0002_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0004_MSFC_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MRTN_DRWV_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0039_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0001_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0028_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0040_MRTN_DRWV_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0040_MSFC_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0004_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0023_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0032_MSFC_NMDM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0009_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.0
+    },
+    {
+      "file": "wwmr_0005_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0030_MRTN_DRWV_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0015_MRTN_DRNV_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0019_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0001_MRTN_DRNV_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0038_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0034_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0001_MSFC_NMDM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0006_MRTN_DRNV_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0017_MSFC_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0015_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0032_MRTN_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0014_MRFH_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0017_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0038_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0030_MRTN_DRNV_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0003_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.001
+    },
+    {
+      "file": "wwmr_0001_MRNN_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.002
+    },
+    {
+      "file": "wwmr_0023_MRTN_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.002
+    },
+    {
+      "file": "wwmr_0039_MRTN_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.002
+    },
+    {
+      "file": "wwmr_0038_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.002
+    },
+    {
+      "file": "wwmr_0003_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0022_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0018_MRTN_NMDM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0006_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0025_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0013_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0023_MSFC_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0030_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.003
+    },
+    {
+      "file": "wwmr_0038_MRTN_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0009_MRHN_SRGM_0090_F.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0005_MRTN_NMDM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0009_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0033_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0004_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0021_MSFC_SRGM_0000.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.004
+    },
+    {
+      "file": "wwmr_0001_MRNN_DRWV_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.005
+    },
+    {
+      "file": "wwmr_0039_MRTN_SRGM_0045.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.005
+    },
+    {
+      "file": "wwmr_0033_MSFC_SRGM_0090.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.005
+    }
+  ]
+}

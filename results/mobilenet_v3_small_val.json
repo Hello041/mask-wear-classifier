@@ -1,0 +1,107 @@
+{
+  "weights": "/content/drive/MyDrive/mask-wear-classifier/weights/mobilenet_v3_small.pt",
+  "model_name": "mobilenet_v3_small",
+  "split": "val",
+  "n": 1104,
+  "threshold": 0.5,
+  "accuracy": 0.9918478260869565,
+  "f1": 0.9918256130790191,
+  "precision": 0.994535519125683,
+  "recall_incorrect": 0.9891304347826086,
+  "recall_correct": 0.9945652173913043,
+  "confusion_matrix": [
+    [
+      549,
+      3
+    ],
+    [
+      6,
+      546
+    ]
+  ],
+  "by_subtype": {
+    "aihub:correct:normal": {
+      "accuracy": 0.9981,
+      "n": 540
+    },
+    "aihub:incorrect:nomask": {
+      "accuracy": 1.0,
+      "n": 180
+    },
+    "aihub:incorrect:partial": {
+      "accuracy": 0.9889,
+      "n": 360
+    },
+    "mendeley:correct:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:correct:Cotton": {
+      "accuracy": 0.5,
+      "n": 4
+    },
+    "mendeley:correct:Surgical": {
+      "accuracy": 1.0,
+      "n": 7
+    },
+    "mendeley:incorrect:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:incorrect:Cotton": {
+      "accuracy": 1.0,
+      "n": 4
+    },
+    "mendeley:incorrect:Surgical": {
+      "accuracy": 0.7143,
+      "n": 7
+    }
+  },
+  "wrong": [
+    {
+      "file": "aihub_2479_CRS_45_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.008
+    },
+    {
+      "file": "aihub_2479_CRS_18_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.009
+    },
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24610.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.013
+    },
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24166.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.042
+    },
+    {
+      "file": "aihub_2479_CRS_43_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.198
+    },
+    {
+      "file": "aihub_2479_CRS_16_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.22
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5700.jpg",
+      "true": "correct",
+      "p_incorrect": 0.755
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5801.jpg",
+      "true": "correct",
+      "p_incorrect": 0.711
+    },
+    {
+      "file": "aihub_2480_CRS_32_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.565
+    }
+  ]
+}

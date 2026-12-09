@@ -1,0 +1,92 @@
+{
+  "weights": "/content/drive/MyDrive/mask-wear-classifier/weights/mobilenet_v3_small_strong.pt",
+  "model_name": "mobilenet_v3_small",
+  "split": "val",
+  "n": 1104,
+  "threshold": 0.5,
+  "accuracy": 0.9945652173913043,
+  "f1": 0.9945454545454545,
+  "precision": 0.9981751824817519,
+  "recall_incorrect": 0.9909420289855072,
+  "recall_correct": 0.9981884057971014,
+  "confusion_matrix": [
+    [
+      551,
+      1
+    ],
+    [
+      5,
+      547
+    ]
+  ],
+  "by_subtype": {
+    "aihub:correct:normal": {
+      "accuracy": 1.0,
+      "n": 540
+    },
+    "aihub:incorrect:nomask": {
+      "accuracy": 1.0,
+      "n": 180
+    },
+    "aihub:incorrect:partial": {
+      "accuracy": 0.9917,
+      "n": 360
+    },
+    "mendeley:correct:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:correct:Cotton": {
+      "accuracy": 0.75,
+      "n": 4
+    },
+    "mendeley:correct:Surgical": {
+      "accuracy": 1.0,
+      "n": 7
+    },
+    "mendeley:incorrect:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:incorrect:Cotton": {
+      "accuracy": 1.0,
+      "n": 4
+    },
+    "mendeley:incorrect:Surgical": {
+      "accuracy": 0.7143,
+      "n": 7
+    }
+  },
+  "wrong": [
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24166.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.005
+    },
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24610.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.037
+    },
+    {
+      "file": "aihub_2699_CRS_15_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.213
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5801.jpg",
+      "true": "correct",
+      "p_incorrect": 0.771
+    },
+    {
+      "file": "aihub_2479_CRS_18_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.265
+    },
+    {
+      "file": "aihub_2479_CRS_45_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.37
+    }
+  ]
+}
