@@ -1,0 +1,207 @@
+{
+  "weights": "/content/drive/MyDrive/mask-wear-classifier/weights/small_cnn.pt",
+  "model_name": "small_cnn",
+  "split": "val",
+  "n": 1104,
+  "threshold": 0.5,
+  "accuracy": 0.9737318840579711,
+  "f1": 0.9738503155996394,
+  "precision": 0.9694793536804309,
+  "recall_incorrect": 0.9782608695652174,
+  "recall_correct": 0.9692028985507246,
+  "confusion_matrix": [
+    [
+      535,
+      17
+    ],
+    [
+      12,
+      540
+    ]
+  ],
+  "by_subtype": {
+    "aihub:correct:normal": {
+      "accuracy": 0.9796,
+      "n": 540
+    },
+    "aihub:incorrect:nomask": {
+      "accuracy": 1.0,
+      "n": 180
+    },
+    "aihub:incorrect:partial": {
+      "accuracy": 0.975,
+      "n": 360
+    },
+    "mendeley:correct:Bandana": {
+      "accuracy": 0.0,
+      "n": 1
+    },
+    "mendeley:correct:Cotton": {
+      "accuracy": 0.25,
+      "n": 4
+    },
+    "mendeley:correct:Surgical": {
+      "accuracy": 0.7143,
+      "n": 7
+    },
+    "mendeley:incorrect:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:incorrect:Cotton": {
+      "accuracy": 1.0,
+      "n": 4
+    },
+    "mendeley:incorrect:Surgical": {
+      "accuracy": 0.5714,
+      "n": 7
+    }
+  },
+  "wrong": [
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5700.jpg",
+      "true": "correct",
+      "p_incorrect": 0.989
+    },
+    {
+      "file": "aihub_2403_CRS_35_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.982
+    },
+    {
+      "file": "mendeley_Correct_Bandana_Male_FM_3470.jpg",
+      "true": "correct",
+      "p_incorrect": 0.979
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5801.jpg",
+      "true": "correct",
+      "p_incorrect": 0.978
+    },
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24610.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.031
+    },
+    {
+      "file": "aihub_2676_CRS_07_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.965
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5724.jpg",
+      "true": "correct",
+      "p_incorrect": 0.962
+    },
+    {
+      "file": "aihub_2480_CRS_34_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.956
+    },
+    {
+      "file": "aihub_2676_CRS_01_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.934
+    },
+    {
+      "file": "aihub_2543_CRS_41_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.098
+    },
+    {
+      "file": "aihub_2676_CRS_09_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.89
+    },
+    {
+      "file": "mendeley_Correct_Surgical_Male_FM_11578.jpg",
+      "true": "correct",
+      "p_incorrect": 0.881
+    },
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24166.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.13
+    },
+    {
+      "file": "aihub_2676_CRS_08_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.866
+    },
+    {
+      "file": "aihub_2676_CRS_02_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.841
+    },
+    {
+      "file": "aihub_2543_CRS_43_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.187
+    },
+    {
+      "file": "aihub_2480_CRS_35_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.766
+    },
+    {
+      "file": "aihub_2512_CRS_13_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.264
+    },
+    {
+      "file": "aihub_2403_CRS_36_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.728
+    },
+    {
+      "file": "aihub_2512_CRS_14_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.298
+    },
+    {
+      "file": "aihub_2479_CRS_16_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.312
+    },
+    {
+      "file": "aihub_2543_CRS_16_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.326
+    },
+    {
+      "file": "aihub_2512_CRS_41_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.33
+    },
+    {
+      "file": "aihub_2683_CRS_09_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.633
+    },
+    {
+      "file": "aihub_2501_CRS_40_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.388
+    },
+    {
+      "file": "aihub_2676_CRS_29_03.jpg",
+      "true": "correct",
+      "p_incorrect": 0.611
+    },
+    {
+      "file": "mendeley_Correct_Surgical_Male_FM_12252.jpg",
+      "true": "correct",
+      "p_incorrect": 0.577
+    },
+    {
+      "file": "mendeley_Incorrect_Surgical_Male_FM_24450.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.466
+    },
+    {
+      "file": "aihub_2512_CRS_40_02.jpg",
+      "true": "incorrect",
+      "p_incorrect": 0.469
+    }
+  ]
+}

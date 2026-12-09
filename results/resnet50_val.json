@@ -1,0 +1,97 @@
+{
+  "weights": "/content/drive/MyDrive/mask-wear-classifier/weights/resnet50.pt",
+  "model_name": "resnet50",
+  "split": "val",
+  "n": 1104,
+  "threshold": 0.5,
+  "accuracy": 0.9936594202898551,
+  "f1": 0.9936993699369937,
+  "precision": 0.9874776386404294,
+  "recall_incorrect": 1.0,
+  "recall_correct": 0.9873188405797102,
+  "confusion_matrix": [
+    [
+      545,
+      7
+    ],
+    [
+      0,
+      552
+    ]
+  ],
+  "by_subtype": {
+    "aihub:correct:normal": {
+      "accuracy": 1.0,
+      "n": 540
+    },
+    "aihub:incorrect:nomask": {
+      "accuracy": 1.0,
+      "n": 180
+    },
+    "aihub:incorrect:partial": {
+      "accuracy": 1.0,
+      "n": 360
+    },
+    "mendeley:correct:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:correct:Cotton": {
+      "accuracy": 0.25,
+      "n": 4
+    },
+    "mendeley:correct:Surgical": {
+      "accuracy": 0.4286,
+      "n": 7
+    },
+    "mendeley:incorrect:Bandana": {
+      "accuracy": 1.0,
+      "n": 1
+    },
+    "mendeley:incorrect:Cotton": {
+      "accuracy": 1.0,
+      "n": 4
+    },
+    "mendeley:incorrect:Surgical": {
+      "accuracy": 1.0,
+      "n": 7
+    }
+  },
+  "wrong": [
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5801.jpg",
+      "true": "correct",
+      "p_incorrect": 1.0
+    },
+    {
+      "file": "mendeley_Correct_Surgical_Male_FM_11578.jpg",
+      "true": "correct",
+      "p_incorrect": 0.999
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5700.jpg",
+      "true": "correct",
+      "p_incorrect": 0.999
+    },
+    {
+      "file": "mendeley_Correct_Cotton_Male_FM_5724.jpg",
+      "true": "correct",
+      "p_incorrect": 0.997
+    },
+    {
+      "file": "mendeley_Correct_Surgical_Male_FM_12194.jpg",
+      "true": "correct",
+      "p_incorrect": 0.994
+    },
+    {
+      "file": "mendeley_Correct_Surgical_Male_FM_11488.jpg",
+      "true": "correct",
+      "p_incorrect": 0.955
+    },
+    {
+      "file": "mendeley_Correct_Surgical_Male_FM_12234.jpg",
+      "true": "correct",
+      "p_incorrect": 0.903
+    }
+  ]
+}
