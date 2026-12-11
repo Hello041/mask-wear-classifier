@@ -3,4 +3,6 @@ torchvision
 numpy
 pillow
 matplotlib
-mediapipe==0.10.14  # 데이터 준비(prepare_data.py)와 앱의 얼굴 검출
+mediapipe>=0.10.30  # 앱·테스트셋 얼굴 검출(face_detect.py, Tasks API). prepare_data.py mendeley는 mp.solutions가 있는 0.10.14 필요
+# 동영상 프레임 추출용 OpenCV는 mediapipe가 opencv-contrib-python으로 같이 설치한다 (opencv-python을 따로 넣으면 충돌)
+gradio  # 데모 앱 (app.py)
