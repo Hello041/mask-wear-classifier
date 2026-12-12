@@ -21,11 +21,19 @@ from face_detect import video_frames  # noqa: E402
 from predictor import Predictor  # noqa: E402
 
 NAMES = {"correct": "정상 착용", "incorrect": "오착용·미착용"}
-ICONS = {"correct": "✅", "incorrect": "⚠️"}
-HINTS = {"correct": "코와 입이 마스크로 잘 가려져 있습니다.",
-         "incorrect": "코나 입이 드러나 있거나 마스크를 쓰지 않았습니다."}
-COLORS = {"correct": (22, 163, 74), "incorrect": (220, 38, 38)}
-HEX = {"correct": "#16a34a", "incorrect": "#dc2626"}
+HINTS = {"correct": "코와 입이 모두 가려져 있습니다",
+         "incorrect": "코나 입이 드러났거나 마스크를 쓰지 않았습니다"}
+COLORS = {"correct": (21, 128, 61), "incorrect": (220, 38, 38)}
+HEX = {"correct": "#15803d", "incorrect": "#dc2626"}
+
+
+def _svg(paths, size):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>')
+
+
+ICONS = {"correct": _svg('<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', 32),
+         "incorrect": _svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>', 32)}
 
 pred = Predictor(ROOT / "weights" / "best.pt")
 lock = threading.Lock()   # 얼굴 검출기·모델을 여러 탭이 동시에 쓰지 않게 한다
@@ -78,23 +86,26 @@ def annotate(img, results):
     return img
 
 
-def card(label, conf, title=None, detail=""):
-    """판정 결과 카드 (HTML)."""
+def card(label, conf, title=None, detail="", conf_label="확신도"):
+    """판정 결과 카드 (HTML). 눈금은 왼쪽 끝이 정상, 오른쪽 끝이 오착용이고 가운데가 기준 0.5다."""
+    pos = (conf if label == "incorrect" else 1 - conf) * 100
     return f"""
 <div class="verdict {label}">
   <div class="verdict-icon">{ICONS[label]}</div>
   <div class="verdict-body">
     <div class="verdict-title">{title or NAMES[label]}</div>
     <div class="verdict-hint">{detail or HINTS[label]}</div>
-    <div class="bar"><div class="bar-fill" style="width:{conf * 100:.0f}%"></div></div>
-    <div class="verdict-conf">확신도 {conf:.1%}</div>
   </div>
+  <div class="scale">
+    <div class="scale-track"><i class="scale-mid"></i><i class="scale-dot" style="left:{pos:.1f}%"></i></div>
+    <div class="scale-labels"><span>정상</span><span>기준 0.5</span><span>오착용</span></div>
+  </div>
+  <div class="verdict-conf"><b>{conf:.0%}</b><span>{conf_label}</span></div>
 </div>"""
 
 
-def empty_card(text, icon="📷"):
-    return f'<div class="verdict idle"><div class="verdict-icon">{icon}</div>' \
-           f'<div class="verdict-body"><div class="verdict-hint">{text}</div></div></div>'
+def empty_card(text):
+    return f'<div class="verdict idle">{text}</div>'
 
 
 def face_cards(results):
@@ -109,10 +120,10 @@ def face_cards(results):
 
 def predict_photo(img):
     if img is None:
-        return None, empty_card("사진을 올리면 바로 판정합니다."), []
+        return None, empty_card("사진을 올리면 바로 판정합니다"), []
     results = run(img)
     if not results:
-        return img, empty_card("얼굴을 찾지 못했습니다. 얼굴이 정면으로 크게 나오게 다시 찍어 보세요.", "🔍"), []
+        return img, empty_card("얼굴을 찾지 못했습니다. 얼굴이 정면으로 크게 나오게 다시 찍어 보세요."), []
     gallery = [(r["crop"], f"얼굴 {i + 1} · {NAMES[r['label']]} {confidence(r):.0%}") for i, r in enumerate(results)]
     return annotate(img, results), face_cards(results), gallery
 
@@ -128,26 +139,33 @@ def plot_video(times, probs):
     th = pred.threshold
     ax.axhspan(th, 1.05, color=HEX["incorrect"], alpha=0.06, lw=0)
     ax.axhspan(-0.05, th, color=HEX["correct"], alpha=0.06, lw=0)
-    ax.plot(times, probs, color="#94a3b8", lw=1.5, zorder=1)
+    ax.plot(times, probs, color="#a3a3a3", lw=1.5, zorder=1)
     ax.scatter(times, probs, s=46, zorder=2, edgecolor="white", linewidth=1.2,
                c=[HEX["incorrect"] if p >= th else HEX["correct"] for p in probs])
-    ax.axhline(th, color="#475569", ls="--", lw=1)
-    ax.text(1.0, th, " 기준 0.5", transform=ax.get_yaxis_transform(), va="center", fontsize=9, color="#475569")
+    ax.axhline(th, color="#525252", ls="--", lw=1)
+    ax.text(1.0, th, " 기준 0.5", transform=ax.get_yaxis_transform(), va="center", fontsize=9, color="#525252")
     ax.text(1.0, 0.78, " 오착용·\n 미착용", transform=ax.get_yaxis_transform(), va="center", fontsize=9,
-            color=HEX["incorrect"], fontweight="bold")
+            color=HEX["incorrect"])
     ax.text(1.0, 0.22, " 정상\n 착용", transform=ax.get_yaxis_transform(), va="center", fontsize=9,
-            color=HEX["correct"], fontweight="bold")
+            color=HEX["correct"])
+    ax.set_title("프레임별 오착용 확률", loc="left", fontsize=12, color="#171717")
     ax.set(xlabel="시간 (초)", ylabel="오착용 확률", ylim=(-0.05, 1.05))
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.grid(axis="y", alpha=0.25)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color("#d4d4d4")
+    ax.tick_params(colors="#737373", labelcolor="#525252")
+    ax.xaxis.label.set_color("#525252")
+    ax.yaxis.label.set_color("#525252")
+    ax.grid(axis="y", color="#171717", alpha=0.08)
+    ax.set_axisbelow(True)
     fig.tight_layout()
     return fig
 
 
 def predict_video(path, every, progress=gr.Progress()):
     if not path:
-        return empty_card("동영상을 올리고 판정 버튼을 눌러 주세요.", "🎬"), "", None, []
+        return empty_card("동영상을 올리고 판정 버튼을 눌러 주세요"), "", None, []
     times, probs, shots, no_face = [], [], [], 0
     frames = list(video_frames(path, every))
     for sec, frame in progress.tqdm(frames, desc="프레임 판정 중"):
@@ -160,14 +178,14 @@ def predict_video(path, every, progress=gr.Progress()):
         probs.append(r["p_incorrect"])
         shots.append((annotate(frame, [r]), f"{sec:.1f}초 · {NAMES[r['label']]}"))
     if not probs:
-        return empty_card(f"얼굴이 나온 프레임이 없습니다 (확인한 프레임 {len(frames)}개).", "🔍"), "", None, []
+        return empty_card(f"얼굴이 나온 프레임이 없습니다 (확인한 프레임 {len(frames)}개)."), "", None, []
 
     n_bad = sum(p >= pred.threshold for p in probs)
     n_ok = len(probs) - n_bad
     final = "incorrect" if n_bad >= n_ok else "correct"   # 동률이면 안전하게 오착용으로 본다
     share = max(n_bad, n_ok) / len(probs)
     verdict = card(final, share, title=f"최종 판정 · {NAMES[final]}",
-                   detail=f"얼굴이 나온 프레임 {len(probs)}개의 다수결입니다.")
+                   detail=f"얼굴이 나온 프레임 {len(probs)}개의 다수결", conf_label="프레임 비율")
     stats = ('<div class="stats">'
              + stat(len(frames), "확인한 프레임")
              + stat(n_ok, "정상 착용", "correct")
@@ -183,7 +201,7 @@ def predict_video(path, every, progress=gr.Progress()):
 def predict_stream(frame, prev):
     """같은 얼굴(박스 중심이 가까움)의 확률을 최근 프레임과 평균 내서 깜빡임을 줄인다."""
     if frame is None:
-        return None, empty_card("카메라를 켜면 실시간으로 판정합니다.", "🎥"), prev
+        return None, empty_card("카메라를 켜면 실시간으로 판정합니다"), prev
     results = run(frame)
     cur = []
     for r in results:
@@ -196,68 +214,109 @@ def predict_stream(frame, prev):
         r["p_smooth"] = p
         r["label"] = "incorrect" if p >= pred.threshold else "correct"
         cur.append((cx, cy, p))
-    status = face_cards(results) if results else empty_card("얼굴이 보이지 않습니다. 카메라 정면을 봐 주세요.", "🔍")
+    status = face_cards(results) if results else empty_card("얼굴이 보이지 않습니다. 카메라 정면을 봐 주세요.")
     return annotate(frame, results), status, cur
 
 
 # ---------- 화면 ----------
 
 CSS = """
-.gradio-container { max-width: none !important; }
-.gradio-container .main.app { max-width: 1240px !important; width: 100% !important; margin: 0 auto !important;
-  padding-left: 24px !important; padding-right: 24px !important; }
+:root { --ink: #171717; --ink-2: #525252; --ink-3: #737373; --line: rgba(23,23,23,.08);
+  --accent: #0f766e; --ok: #15803d; --bad: #dc2626; --ease: cubic-bezier(.22,1,.36,1); }
+.gradio-container { max-width: none !important; background: #fafafa !important; }
+.gradio-container .main.app { max-width: 1280px !important; width: 100% !important; margin: 0 auto !important;
+  padding: 24px !important; }
 .flush, .flush .html-container, .flush .prose {
   padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important; max-width: none !important;
 }
-#hero {
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
-  color: white; border-radius: 20px; padding: 28px 32px; margin-bottom: 8px;
-  box-shadow: 0 10px 30px rgba(37, 99, 235, .25);
-}
-#hero h1 { color: white; font-size: 2rem; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
-#hero p { color: rgba(255,255,255,.88); margin: 0; font-size: 1.02rem; }
-#hero b { color: white; }
-.verdict {
-  display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 16px;
-  border: 1px solid; margin-bottom: 10px; transition: background .2s, border-color .2s;
-}
-.verdict.correct   { background: #f0fdf4; border-color: #86efac; }
-.verdict.incorrect { background: #fef2f2; border-color: #fca5a5; }
-.verdict.idle      { background: #f8fafc; border-color: #e2e8f0; }
-.verdict-icon { font-size: 2.4rem; line-height: 1; }
+#top { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+#top svg { stroke: var(--accent); flex: none; }
+button[role="tab"].selected { color: var(--accent) !important; }
+button[role="tab"].selected::after { background: var(--accent) !important; }
+#top h1 { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0; color: var(--ink); }
+#top p { font-size: 15px; line-height: 24px; margin: 0; color: var(--ink-2); }
+.verdict { display: flex; gap: 16px; align-items: center; min-height: 96px; padding: 16px 24px; margin-bottom: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-sizing: border-box;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease); }
+.verdict.correct   { --tone: var(--ok); background: #f3faf5; border-color: rgba(21,128,61,.24); }
+.verdict.incorrect { --tone: var(--bad); background: #fef5f5; border-color: rgba(220,38,38,.24); }
+.verdict.idle { color: var(--ink-2); font-size: 15px; }
+.verdict-icon svg { stroke: var(--tone); }
+.verdict-icon { display: flex; flex: none; }
 .verdict-body { flex: 1; min-width: 0; }
-.verdict-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; }
-.verdict.correct .verdict-title   { color: #15803d; }
-.verdict.incorrect .verdict-title { color: #b91c1c; }
-.verdict-hint { color: #475569; margin: 2px 0 10px; font-size: .95rem; }
-.verdict.idle .verdict-hint { margin: 0; }
-.bar { height: 10px; background: rgba(15,23,42,.08); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 999px; transition: width .25s; }
-.verdict.correct .bar-fill   { background: #16a34a; }
-.verdict.incorrect .bar-fill { background: #dc2626; }
-.verdict-conf { font-size: .85rem; color: #64748b; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 6px; }
-.stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; text-align: center; }
-.stat-value { font-size: 1.7rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
-.stat-label { font-size: .85rem; color: #64748b; }
-.stat.correct .stat-value   { color: #16a34a; }
-.stat.incorrect .stat-value { color: #dc2626; }
-.tip { color: #64748b; font-size: .92rem; }
+.verdict-title { font-size: 28px; line-height: 36px; font-weight: 600; color: var(--tone); }
+.verdict-hint { font-size: 15px; line-height: 24px; color: var(--ink-2); }
+.scale { width: 280px; flex: none; }
+.scale-track { position: relative; height: 4px; border-radius: 2px; background: rgba(23,23,23,.12); margin: 0 8px; }
+.scale-mid { position: absolute; left: 50%; top: -6px; width: 1px; height: 16px; background: var(--ink-3); }
+.scale-dot { position: absolute; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: var(--tone); }
+.scale-labels { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 12px; font-size: 13px; line-height: 16px;
+  color: var(--ink-2); }
+.scale-labels span:nth-child(2) { text-align: center; }
+.scale-labels span:nth-child(3) { text-align: right; }
+.verdict-conf { width: 88px; flex: none; text-align: right; }
+.verdict-conf b { display: block; font-size: 28px; line-height: 32px; font-weight: 600; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.verdict-conf span { font-size: 13px; line-height: 16px; color: var(--ink-2); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; }
+.stat { padding: 16px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; }
+.stat-value { font-size: 28px; line-height: 32px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.stat.correct .stat-value   { color: var(--ok); }
+.stat.incorrect .stat-value { color: var(--bad); }
+.narrow .verdict { flex-wrap: wrap; }
+.narrow .scale { order: 4; width: 100%; }
+.tip p { color: var(--ink-2) !important; font-size: 14px; }
+@media (max-width: 800px) {
+  .verdict { flex-wrap: wrap; padding: 16px; }
+  .verdict-title { font-size: 24px; line-height: 32px; }
+  .scale { order: 4; width: 100%; }
+  .verdict-conf { width: auto; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 footer { display: none !important; }
 """
 
-THEME = gr.themes.Soft(
-    primary_hue="blue", neutral_hue="slate", radius_size="lg",
+THEME = gr.themes.Base(
+    primary_hue="teal", neutral_hue="neutral", radius_size="md",
     font=["Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "system-ui", "sans-serif"],
+).set(
+    body_background_fill="#fafafa", block_shadow="none", block_border_color="rgba(23,23,23,.08)",
+    block_label_background_fill="#ffffff", block_label_text_color="#525252", block_label_text_weight="400",
+    color_accent="#0f766e", slider_color="#0f766e",
+    button_primary_background_fill="#0f766e", button_primary_background_fill_hover="#115e59",
+    button_primary_text_color="#ffffff", button_large_text_weight="500",
 )
 
-HERO = """
-<div id="hero">
-  <h1>😷 마스크 착용 판별</h1>
-  <p>얼굴을 찾아 마스크를 <b>제대로 썼는지</b>, 코스크·턱스크처럼 <b>잘못 썼거나 안 썼는지</b> 판별합니다.</p>
+# 페이지가 열릴 때 실행한다.
+# 1) 카드 색이 밝은 화면 기준이라 시스템이 다크 모드여도 밝은 화면으로 연다.
+# 2) Gradio가 웹캠 버튼에 붙이는 기본 글자("녹음", "Click to Access Webcam")를 화면에 맞는 말로 바꾼다.
+ON_LOAD = """() => {
+  document.body.classList.remove('dark');
+  const words = {'녹음': '시작', 'Record': '시작', '중지': '중지', 'Stop': '중지', 'Click to Access Webcam': '카메라 켜기'};
+  const fix = () => {
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const w = words[walk.currentNode.nodeValue.trim()];
+      if (w && w !== walk.currentNode.nodeValue.trim()) walk.currentNode.nodeValue = ' ' + w + ' ';
+    }
+  };
+  new MutationObserver(fix).observe(document.body, {childList: true, subtree: true, characterData: true});
+  fix();
+}"""
+
+HEADER = f"""
+<div id="top">
+  {_svg('<path d="M5 8.5c4-.5 5-2 7-2s3 1.5 7 2v5c0 3-4 5-7 5s-7-2-7-5z"/><path d="M8.5 11h7M8.5 14h7"/><path d="M5 9.5c-3-.5-3 4 0 4M19 9.5c3-.5 3 4 0 4"/>', 40)}
+  <div><h1>마스크 착용 판별</h1><p>마스크가 코와 입을 제대로 덮었는지 확인합니다</p></div>
 </div>"""
 
-SCREEN_H = 460   # 입력·결과 화면 높이 (양옆으로 같은 높이)
+SCREEN_H = 480   # 입력·결과 화면 높이 (양옆으로 같은 높이)
 
 HOW = """
 **처리 순서**
@@ -266,37 +325,39 @@ HOW = """
 2. **얼굴 자르기**: 학습 데이터와 같은 방식으로 얼굴을 정사각형으로 넓혀 224×224로 자릅니다.
 3. **판정**: ImageNet 사전학습 MobileNetV3를 파인튜닝한 모델이 *오착용·미착용 확률*을 냅니다. 0.5 이상이면 오착용·미착용입니다.
 
-**정상 착용**은 코와 입이 모두 가려진 경우이고, 코스크(코 아래), 턱스크(턱 아래), 한쪽 귀에만 건 경우, 미착용은 모두 **오착용·미착용**입니다.
+**정상 착용**은 코와 입이 모두 가려진 경우이고, 코가 드러난 경우, 턱에 걸친 경우, 한쪽 귀에만 건 경우, 쓰지 않은 경우는 모두 **오착용·미착용**입니다.
 
 **한계**: 모델은 주로 코 주변이 드러났는지를 보고 판정합니다. 마스크를 코끝에 걸친 경계 사례나, 학습에 없던 착용 방식(마스크를 접어 턱 위로 올림)은 틀릴 수 있습니다.
 """
 
 with gr.Blocks(title="마스크 착용 판별", fill_width=True) as demo:
-    gr.HTML(HERO, padding=False, elem_classes="flush")
+    gr.HTML(HEADER, padding=False, elem_classes="flush")
 
-    with gr.Tab("🎥 실시간 웹캠"):
+    with gr.Tab("실시간 웹캠"):
         with gr.Row(equal_height=True):
-            cam = gr.Image(sources=["webcam"], type="pil", streaming=True, label="카메라", height=SCREEN_H,
+            cam = gr.Image(sources=["webcam"], type="pil", streaming=True, label="카메라", height=SCREEN_H, min_width=320,
                            webcam_options=gr.WebcamOptions(mirror=True))
-            cam_out = gr.Image(type="pil", label="판정 화면", height=SCREEN_H, interactive=False)
-        cam_status = gr.HTML(empty_card("카메라를 켜면 실시간으로 판정합니다.", "🎥"), padding=False, elem_classes="flush")
-        gr.Markdown("카메라 버튼을 누르고 브라우저의 카메라 권한을 **허용**해 주세요.", elem_classes="tip")
+            cam_out = gr.Image(type="pil", label="판정 화면", height=SCREEN_H, min_width=320, interactive=False,
+                               buttons=["download", "fullscreen"])
+        cam_status = gr.HTML(empty_card("카메라를 켜면 실시간으로 판정합니다"), padding=False, elem_classes="flush")
+        gr.Markdown("**카메라 켜기**를 눌러 권한을 허용한 뒤 **시작**을 누르면 판정합니다.", elem_classes="tip")
         cam_state = gr.State([])
         cam.stream(predict_stream, [cam, cam_state], [cam_out, cam_status, cam_state],
                    stream_every=0.1, time_limit=600, concurrency_limit=1, show_progress="hidden")
 
-    with gr.Tab("🖼️ 사진"):
+    with gr.Tab("사진"):
         with gr.Row(equal_height=True):
-            photo = gr.Image(sources=["upload", "clipboard", "webcam"], type="pil", label="사진", height=SCREEN_H)
-            photo_out = gr.Image(type="pil", label="판정 결과", height=SCREEN_H, interactive=False)
+            photo = gr.Image(sources=["upload", "clipboard", "webcam"], type="pil", label="사진", height=SCREEN_H, min_width=320)
+            photo_out = gr.Image(type="pil", label="판정 결과", height=SCREEN_H, min_width=320, interactive=False,
+                               buttons=["download", "fullscreen"])
         photo_btn = gr.Button("판정하기", variant="primary", size="lg")
-        photo_status = gr.HTML(empty_card("사진을 올리면 바로 판정합니다."), padding=False, elem_classes="flush")
+        photo_status = gr.HTML(empty_card("사진을 올리면 바로 판정합니다"), padding=False, elem_classes="flush")
         with gr.Accordion("모델에 들어간 얼굴 보기 (224×224)", open=False):
             photo_faces = gr.Gallery(show_label=False, columns=6, height=200)
         photo_btn.click(predict_photo, photo, [photo_out, photo_status, photo_faces])
         photo.upload(predict_photo, photo, [photo_out, photo_status, photo_faces])
 
-    with gr.Tab("🎬 동영상"):
+    with gr.Tab("동영상"):
         with gr.Row(equal_height=False):
             with gr.Column(scale=1):
                 video = gr.Video(sources=["upload", "webcam"], label="동영상", height=360)
@@ -304,15 +365,15 @@ with gr.Blocks(title="마스크 착용 판별", fill_width=True) as demo:
                                   info="짧을수록 자세히 보지만 오래 걸립니다.")
                 video_btn = gr.Button("판정하기", variant="primary", size="lg")
             with gr.Column(scale=1):
-                video_status = gr.HTML(empty_card("동영상을 올리고 판정 버튼을 눌러 주세요.", "🎬"), padding=False, elem_classes="flush")
+                video_status = gr.HTML(empty_card("동영상을 올리고 판정 버튼을 눌러 주세요"), padding=False, elem_classes=["flush", "narrow"])
                 video_stats = gr.HTML(padding=False, elem_classes="flush")
-        video_plot = gr.Plot(label="프레임별 오착용 확률")
-        video_frames_out = gr.Gallery(label="판정한 프레임 (일부)", columns=6, height=260)
+        video_plot = gr.Plot(label="프레임별 오착용 확률", show_label=False)
+        video_frames_out = gr.Gallery(label="판정한 프레임 (일부)", show_label=False, columns=6, height=456)
         video_btn.click(predict_video, [video, every], [video_status, video_stats, video_plot, video_frames_out])
 
-    with gr.Accordion("ℹ️ 어떻게 판정하나요?", open=False):
+    with gr.Accordion("어떻게 판정하나요?", open=False):
         gr.Markdown(HOW)
 
 
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", inbrowser=True, theme=THEME, css=CSS)
+    demo.launch(server_name="127.0.0.1", inbrowser=True, theme=THEME, css=CSS, js=ON_LOAD)

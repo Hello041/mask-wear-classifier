@@ -1,7 +1,7 @@
 """얼굴 검출 + 학습 데이터와 같은 방식의 얼굴 자르기. 앱과 직접 촬영 테스트셋 정리에 쓴다.
 
-학습 데이터 중 검출기로 자른 Mendeley와 같게 맞춘다:
-MediaPipe 얼굴 박스 → prepare_data.square_crop(expand=1.3) → 224x224.
+학습 데이터(대부분 AI Hub)의 크롭 범위와 비슷하게 맞춘다:
+MediaPipe 얼굴 박스 → prepare_data.square_crop(expand=1.7) → 224x224.
 (mediapipe 1.x에는 학습 때 쓴 mp.solutions가 없어서 Tasks API의 BlazeFace를 쓴다.)
 
 앱에서:
@@ -30,12 +30,27 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "weights" / "blaze_face_short_range.tflite"
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/face_detector/"
              "blaze_face_short_range/float16/latest/blaze_face_short_range.tflite")
-EXPAND = 1.3      # prepare_mendeley와 같은 값
+EXPAND = 1.7      # AI Hub val 원본으로 맞춘 값. 1.3은 학습 크롭보다 좁아 정상 착용을 자주 틀린다
 MIN_FACE = 40     # 이보다 작은 얼굴은 버린다 (prepare_mendeley와 같은 값)
 
 
+def drop_overlaps(boxes, limit=0.25):
+    """한 얼굴에 박스가 여러 개 잡히면 점수가 가장 높은 것만 남긴다."""
+    kept = []
+    for b in sorted(boxes, key=lambda b: b[4], reverse=True):
+        for k in kept:
+            w = min(b[2], k[2]) - max(b[0], k[0])
+            h = min(b[3], k[3]) - max(b[1], k[1])
+            smaller = min((x[2] - x[0]) * (x[3] - x[1]) for x in (b, k))
+            if w > 0 and h > 0 and w * h > limit * smaller:
+                break
+        else:
+            kept.append(b)
+    return kept
+
+
 class FaceCropper:
-    def __init__(self, min_confidence=0.6, model_path=MODEL_PATH):
+    def __init__(self, min_confidence=0.45, model_path=MODEL_PATH):
         import mediapipe as mp
         from mediapipe.tasks.python import BaseOptions, vision
 
@@ -61,7 +76,7 @@ class FaceCropper:
                 continue
             boxes.append((b.origin_x, b.origin_y, b.origin_x + b.width, b.origin_y + b.height,
                           d.categories[0].score))
-        return sorted(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)
+        return sorted(drop_overlaps(boxes), key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)
 
     def crop_faces(self, img):
         """PIL 이미지 → [(224x224 얼굴 크롭, 박스), ...] 큰 얼굴부터. 모델 입력은 dataset.to_tensor(크롭)."""
