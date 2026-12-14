@@ -24,7 +24,7 @@ python app.py
 
 브라우저에서 http://127.0.0.1:7860 이 열립니다.
 
-- **가중치 파일:** 학습된 모델 `best.pt`를 `weights/` 폴더에 넣어야 실행됩니다. 이 파일은 저장소에 없습니다.
+- **가중치 파일:** 최종 모델 `weights/best.pt`(MobileNetV3-Small + 강한 증강, 약 6MB)가 저장소에 들어 있어서 따로 받을 필요가 없습니다.
 - **첫 실행:** 얼굴 검출 모델을 자동으로 내려받으므로 인터넷이 필요합니다. 그다음부터는 인터넷 없이 됩니다.
 
 ## 기능
@@ -53,7 +53,13 @@ python app.py
 | [Mendeley Face Mask Wearing Image Dataset](https://data.mendeley.com/datasets/8pn3hg99t4/2) | 학습·검증 | 482 / 482 | CC BY 4.0 |
 | [WWMR-DB](https://ieee-dataport.org/open-access/ways-wear-mask-or-respirator-wwmr-db) | 외부 테스트 | 152 / 1,070 | CC BY 4.0 |
 
-같은 사람이 학습과 검증에 함께 들어가지 않게 나눴습니다. 이용 조건에 따라 이미지는 저장소에 올리지 않습니다.
+같은 사람이 학습과 검증에 함께 들어가지 않게 나눴습니다. 이용 조건에 따라 이미지는 저장소에 올리지 않고, 학습한 가중치만 올립니다.
+
+**출처 표기**
+
+- 이 연구는 과학기술정보통신부와 한국지능정보사회진흥원의 지원으로 구축된 AI Hub 데이터 「마스크 착용 한국인 안면 이미지」를 활용했습니다. `weights/best.pt`는 이 데이터로 학습한 결과물입니다.
+- Mendeley Face Mask Wearing Image Dataset과 WWMR-DB는 CC BY 4.0 조건에 따라 출처를 밝힙니다.
+- 모델은 torchvision의 ImageNet 사전학습 MobileNetV3-Small(BSD-3-Clause)을 미세조정했습니다.
 
 ## 실험
 
@@ -93,5 +99,6 @@ webcam.py            웹캠 전용 데모
 colab_train.ipynb    Colab 학습 노트북
 src/                 데이터 준비, 학습, 평가, 얼굴 검출 코드
 results/             학습 기록, 평가 결과, 그래프
+weights/best.pt      최종 모델 가중치
 docs/                기획서, 진행 상황, 역할 분담, 발표 자료 초안
 ```

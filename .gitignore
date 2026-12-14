@@ -1,9 +1,11 @@
-# 데이터·가중치는 GitHub에 올리지 않음 (개인정보, 용량)
+# 데이터는 GitHub에 올리지 않음 (이용 조건, 개인정보, 용량)
 data/**
 !data/**/
 !data/**/.gitkeep
+# 가중치는 최종 모델(best.pt)만 올림
 weights/*
 !weights/.gitkeep
+!weights/best.pt
 
 __pycache__/
 *.pyc
@@ -11,3 +13,4 @@ __pycache__/
 .ipynb_checkpoints/
 results/gradcam_*.png
 results/crops/
+_workspace/
